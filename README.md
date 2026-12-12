@@ -1,10 +1,24 @@
 # Free LLM API Watch
 
-[English](README.en.md) · 项目主页：[Leestars21/free-llm-api-watch](https://github.com/Leestars21/free-llm-api-watch)
+按免费方式找到大语言模型 API，比较模型、额度、接入条件和官方来源。
 
-查找可以免费调用的大语言模型 API：这里整理平台、免费方式、模型和官方来源，覆盖免费层、新用户额度与限时活动。
+[English](README.en.md) · [按免费方式浏览](#browse) · [让 AI 帮你筛选](#ask-ai) · [数据与更新](#data)
 
-## 从这里开始
+<a id="browse"></a>
+
+## 按免费方式浏览
+
+| 你想找什么 | 先看哪些条件 |
+| --- | --- |
+| [免费层与每月评估](docs/free-api-guide.md#recurring) | 重置周期、共享额度与速率限制 |
+| [指定免费模型与社区算力](docs/free-api-guide.md#models-community) | 精确型号、模型范围与排队条件 |
+| [新用户赠额与一次性试用](docs/free-api-guide.md#credits) | 领取资格、有效期与用完后的费用 |
+| [限时活动](docs/free-api-guide.md#promotions) | 活动范围、期限与结束后的价格 |
+| [候补与历史记录](docs/candidate-sources.md) | 缺失证据、已停止服务与待复核项 |
+
+找到方案后，打开[免费 LLM 型号清单](docs/free-models.md)，核对 Model ID、API 地址、能力与逐条核验日期。需要横向比较时看[平台对比](docs/provider-comparison.md)。
+
+### 几条官方入口
 
 | 平台 · 官方说明 | 免费方式 / 核验日期 |
 | --- | --- |
@@ -13,31 +27,28 @@
 | [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | 长期免费层<br>2026-11-16 |
 | [OpenRouter](https://openrouter.ai/docs/api-reference/limits) | 免费路由模型<br>2026-11-16 |
 
-表中是少量入口，详细额度和限制见下方目录。记录说明各自核验日期的证据，使用前请核对官方来源和账号资格。
+以上是精选入口，日期对应各自的政策证据。免费层有用量和速率限制；赠额与活动有资格或期限。使用前核对官方来源和账号控制台，型号存在也不代表调用免费。
 
-- **[查看全部平台和免费方案](docs/free-api-guide.md)**：比较额度、资格、有效期与官方来源。
-- **[查看全部免费 LLM 型号](docs/free-models.md)**：精确 Model ID、API 地址、限制与逐条核验日期。
-- [free-newapi 官方平台核验对照](docs/reference-platform-review.md)：按核验日期记录的平台政策、差异与来源。
-- [平台对比](docs/provider-comparison.md) · [其他 AI API](docs/related-ai-apis.md) · [候补与历史记录](docs/candidate-sources.md)
+<a id="ask-ai"></a>
 
-免费层受用量和速率限制；新用户赠额与限时活动不代表长期免费。模型出现在 API 列表中也不代表调用免费。
+## 让 AI 帮你筛选
 
-### 让 AI 帮你找免费 API
+复制下面的请求，替换用途和偏好：
 
-将仓库链接和使用场景交给 AI 助手，并要求它复核官方来源。可以修改下面的提示词：
+> 请阅读 https://github.com/Leestars21/free-llm-api-watch 的免费 API 指南、免费模型清单和平台对比。
+>
+> 我需要在 Zotero 插件中总结学术论文，希望支持长上下文，最好兼容 OpenAI API。请比较免费额度、模型能力、上下文、速率限制与注册条件。
+>
+> 请复核官方来源，给出准确 Model ID、API 地址、申请入口与核验日期。区分免费层、赠额、试用和限时活动；历史记录与无法核实的信息单独说明。
 
-```text
-请阅读 https://github.com/Leestars21/free-llm-api-watch 的 README、免费 API 指南、免费模型清单和供应商对比文档。
+实际可用性还需核对供应商文档、账号控制台和 API 测试结果。不要把 API 密钥或私人论文资料放进公开请求。
 
-我需要一个免费 API，用于 Zotero 插件中的学术论文总结，希望支持长上下文，最好兼容 OpenAI API。请根据这一用途筛选合适的方案，比较免费额度、模型能力、上下文长度、速率限制、注册条件和 OpenAI API 兼容性。
-
-请尽可能访问供应商官方文档，核实最新免费政策和模型可用情况，并给出推荐模型的准确 Model ID、API 地址和申请入口。区分长期免费、新用户赠额和限时活动，不要将历史免费记录当作当前可用方案。无法核实的信息请明确说明，不要编造额度或可用状态。
-```
-
-AI 的推荐仅供参考；实际可用性以供应商官方文档、账号控制台及 API 测试结果为准。
+<a id="data"></a>
 
 ## 数据与更新
 
-目录结合官方来源和自动更新；更新失败时不会将旧数据当作最新核验。[查看更新工作流](.github/workflows/update-catalog.yml)、[变更记录](docs/changelog.md)和[隐私与风险](docs/privacy-and-risk.md)。使用前请核实条款，勿公开 API 密钥或敏感数据。
+目录结合人工政策证据和自动型号检查。[更新工作流](.github/workflows/update-catalog.yml) 失败时跳过自动提交；抓取成功也不会刷新政策核验日期，`active` 表示核验日期的证据支持所述结论。[查看状态口径](docs/free-api-guide.md#数据状态和接入)。
+
+[官方平台核验对照](docs/reference-platform-review.md) · [其他 AI API](docs/related-ai-apis.md) · [变更记录](docs/changelog.md) · [隐私与风险](docs/privacy-and-risk.md)
 
 通过 [Issues](https://github.com/Leestars21/free-llm-api-watch/issues) 反馈记录错误或使用问题；数据维护与本地检查见 [贡献指南](CONTRIBUTING.md)。MIT 许可，见 [LICENSE](LICENSE)。

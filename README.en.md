@@ -1,10 +1,24 @@
 # Free LLM API Watch
 
-[中文](README.md) · Project: [Leestars21/free-llm-api-watch](https://github.com/Leestars21/free-llm-api-watch)
+Find LLM APIs by free offer, then compare models, allowances, access requirements and official sources.
 
-Find LLM APIs with free access. This directory tracks providers, free offers, models and official evidence, including recurring tiers, new-user credits and promotions.
+[中文](README.md) · [Browse free offers](#browse) · [Ask AI to help](#ask-ai) · [Data and updates](#data)
 
-## Start here
+<a id="browse"></a>
+
+## Browse free offers
+
+| What you need | What to check first |
+| --- | --- |
+| [Free tiers and monthly evaluation](docs/free-api-guide.md#recurring) | Reset periods, shared allowances and rate limits |
+| [Specific free models and community compute](docs/free-api-guide.md#models-community) | Exact models, eligible routes and queue conditions |
+| [New-user grants and one-time trials](docs/free-api-guide.md#credits) | Eligibility, expiry and charges after the grant |
+| [Limited-time promotions](docs/free-api-guide.md#promotions) | Scope, end date and subsequent prices |
+| [Candidate and historical records](docs/candidate-sources.md) | Missing evidence, retired services and pending reviews |
+
+Once you find an offer, open the [free LLM model directory](docs/free-models.en.md) for Model IDs, endpoints, capabilities and individual review dates. Use the [provider comparison](docs/provider-comparison.md) to compare options. The offers guide, candidates and comparison are currently in Chinese.
+
+### A few official starting points
 
 | Provider · official details | Free offer / review date |
 | --- | --- |
@@ -13,31 +27,28 @@ Find LLM APIs with free access. This directory tracks providers, free offers, mo
 | [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | Recurring free tier<br>2026-11-16 |
 | [OpenRouter](https://openrouter.ai/docs/api-reference/limits) | Free router model<br>2026-11-16 |
 
-These are selected starting points. The directories below contain detailed allowances and limits. Each record describes evidence at its own review date; check the official source and your account before use.
+These selected links retain their policy evidence dates. Free tiers have usage and rate limits; grants and promotions have eligibility or expiry conditions. Check official sources and your account before use. A listed model does not prove free access.
 
-- **[All providers and free offers](docs/free-api-guide.md)**: allowances, eligibility, expiry and official sources.
-- **[All free LLM models](docs/free-models.en.md)**: exact Model IDs, API endpoints, limits and individual review dates.
-- [Official platform review from free-newapi](docs/reference-platform-review.en.md): policies, differences and sources at the recorded review dates.
-- [Provider comparison](docs/provider-comparison.md) · [Other AI APIs](docs/related-ai-apis.en.md) · [Candidate and historical records](docs/candidate-sources.md)
+<a id="ask-ai"></a>
 
-Free tiers have usage and rate limits. New-user credits and promotions are not permanent free access; a model appearing in an API list does not prove free use. The offers guide and provider comparison are currently in Chinese.
+## Ask AI to help
 
-### Let AI help you find a free API
+Copy this request and adjust the use case and preferences:
 
-Share the repository and your use case with an AI assistant, and ask it to check official sources. Adapt this prompt:
+> Please read the free API guide, free model directory and provider comparison at https://github.com/Leestars21/free-llm-api-watch.
+>
+> I need an API to summarize academic papers in a Zotero plugin, with a long context window and preferably OpenAI API compatibility. Compare free allowances, model capabilities, context, rate limits and sign-up requirements.
+>
+> Check official sources and provide exact Model IDs, endpoints, sign-up links and review dates. Distinguish free tiers, grants, trials and promotions. Identify historical records and anything you cannot verify separately.
 
-```text
-Please read the README, free API guide, free models list and provider comparison at https://github.com/Leestars21/free-llm-api-watch.
+Confirm actual availability against provider documentation, your account console and API test results. Keep API keys and private paper material out of public requests.
 
-I need a free API to summarize academic papers in a Zotero plugin. I would like a long context window and, ideally, OpenAI API compatibility. Please find suitable options for this use case and compare their free allowances, model capabilities, context lengths, rate limits, registration requirements and OpenAI API compatibility.
-
-Where possible, consult official provider documentation to verify current free policies and model availability. Give the exact Model ID, API endpoint and sign-up link for each recommended model. Distinguish recurring free access, new-user credits and limited-time promotions; do not treat historical free offers as currently available. Clearly identify anything you cannot verify, and do not invent allowances or availability.
-```
-
-AI recommendations are for reference only. Actual availability should be confirmed against the provider's official documentation, account console and API test results.
+<a id="data"></a>
 
 ## Data and updates
 
-The catalog combines official sources and automated updates; failed checks do not refresh old evidence. See the [update workflow](.github/workflows/update-catalog.yml), [changelog](docs/changelog.en.md) and [privacy and risk](docs/privacy-and-risk.md). Verify terms before use and never publish API keys or sensitive data.
+The catalog combines manual policy evidence and automated model checks. The [update workflow](.github/workflows/update-catalog.yml) skips automatic commits when checks fail. A successful fetch does not refresh policy review dates; `active` means the evidence supports the stated conclusion at its review date. See [status definitions](docs/free-api-guide.md#数据状态和接入), in Chinese.
+
+[Official platform review](docs/reference-platform-review.en.md) · [Other AI APIs](docs/related-ai-apis.en.md) · [Changelog](docs/changelog.en.md) · [Privacy and risk](docs/privacy-and-risk.md)
 
 Report record errors or usage problems through [Issues](https://github.com/Leestars21/free-llm-api-watch/issues). See the [contribution guide](CONTRIBUTING.en.md) for data maintenance and local checks. MIT license; see [LICENSE](LICENSE).
