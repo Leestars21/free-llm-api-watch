@@ -6,12 +6,12 @@ Find LLM APIs with free access. This directory tracks providers, free offers, mo
 
 ## Start here
 
-| Provider | Free offer | Verified | Official source |
-| --- | --- | --- | --- |
-| Google Gemini API / Google AI Studio | Recurring free tier (usage/rate limits apply) | 2026-11-16 | [Gemini Developer API pricing and rate limits](https://aistudio.google.com/docs/pricing) |
-| GroqCloud | Recurring free tier (usage/rate limits apply) | 2026-11-16 | [Groq Free Plan rate limits and supported models](https://console.groq.com/docs/rate-limits) |
-| Cloudflare Workers AI | Recurring free tier (usage/rate limits apply) | 2026-11-16 | [Workers AI pricing and changelog](https://developers.cloudflare.com/workers-ai/platform/pricing/) |
-| OpenRouter | Free router model | 2026-11-16 | [OpenRouter free model limits](https://openrouter.ai/docs/api-reference/limits) |
+| Provider · official details | Free offer / review date |
+| --- | --- |
+| [Google Gemini API / Google AI Studio](https://aistudio.google.com/docs/pricing) | Recurring free tier<br>2026-11-16 |
+| [GroqCloud](https://console.groq.com/docs/rate-limits) | Recurring free tier<br>2026-11-16 |
+| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | Recurring free tier<br>2026-11-16 |
+| [OpenRouter](https://openrouter.ai/docs/api-reference/limits) | Free router model<br>2026-11-16 |
 
 These are selected starting points. The directories below contain detailed allowances and limits. Each record describes evidence at its own review date; check the official source and your account before use.
 

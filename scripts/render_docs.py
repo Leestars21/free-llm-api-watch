@@ -671,12 +671,16 @@ def featured_rows(records: list[dict[str, Any]], language: str) -> list[dict[str
                         and offer.get("provider_id") == row["provider_id"]
                         and str(offer.get("offer_id", "")) in offer_ids})
         row["verified_at"] = ", ".join(dates) or "unknown"
+        source_url = str(row["source"]).partition("](")[2].removesuffix(")")
+        row["provider_source"] = f"[{row['provider']}]({source_url})"
+        short_type = str(row["free_type"]).replace("（有用量/速率限制）", "").replace(" (usage/rate limits apply)", "")
+        row["offer_review"] = f"{short_type}<br>{row['verified_at']}"
     return rows
 
 
 def render_readme(records: list[dict[str, Any]]) -> str:
     rows = featured_rows(records, "zh")
-    table = md_table(rows, [("平台", "provider"), ("免费方式", "free_type"), ("核验日期", "verified_at"), ("官方来源", "source")])
+    table = md_table(rows, [("平台 · 官方说明", "provider_source"), ("免费方式 / 核验日期", "offer_review")])
     return f"""# Free LLM API Watch
 
 [English](README.en.md) · 项目主页：[Leestars21/free-llm-api-watch](https://github.com/Leestars21/free-llm-api-watch)
@@ -738,7 +742,7 @@ def overview_table(rows: list[dict[str, Any]], language: str = "zh") -> str:
 
 def render_readme_en(records: list[dict[str, Any]]) -> str:
     rows = featured_rows(records, "en")
-    table = md_table(rows, [("Provider", "provider"), ("Free offer", "free_type"), ("Verified", "verified_at"), ("Official source", "source")])
+    table = md_table(rows, [("Provider · official details", "provider_source"), ("Free offer / review date", "offer_review")])
     return f"""# Free LLM API Watch
 
 [中文](README.md) · Project: [Leestars21/free-llm-api-watch](https://github.com/Leestars21/free-llm-api-watch)

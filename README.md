@@ -6,12 +6,12 @@
 
 ## 从这里开始
 
-| 平台 | 免费方式 | 核验日期 | 官方来源 |
-| --- | --- | --- | --- |
-| Google Gemini API / Google AI Studio | 长期免费层（有用量/速率限制） | 2026-11-16 | [Gemini Developer API pricing and rate limits](https://aistudio.google.com/docs/pricing) |
-| GroqCloud | 长期免费层（有用量/速率限制） | 2026-11-16 | [Groq Free Plan rate limits and supported models](https://console.groq.com/docs/rate-limits) |
-| Cloudflare Workers AI | 长期免费层（有用量/速率限制） | 2026-11-16 | [Workers AI pricing and changelog](https://developers.cloudflare.com/workers-ai/platform/pricing/) |
-| OpenRouter | 免费路由模型 | 2026-11-16 | [OpenRouter free model limits](https://openrouter.ai/docs/api-reference/limits) |
+| 平台 · 官方说明 | 免费方式 / 核验日期 |
+| --- | --- |
+| [Google Gemini API / Google AI Studio](https://aistudio.google.com/docs/pricing) | 长期免费层<br>2026-11-16 |
+| [GroqCloud](https://console.groq.com/docs/rate-limits) | 长期免费层<br>2026-11-16 |
+| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | 长期免费层<br>2026-11-16 |
+| [OpenRouter](https://openrouter.ai/docs/api-reference/limits) | 免费路由模型<br>2026-11-16 |
 
 表中是少量入口，详细额度和限制见下方目录。记录说明各自核验日期的证据，使用前请核对官方来源和账号资格。
 
