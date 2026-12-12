@@ -1,0 +1,36 @@
+name: Validate documentation
+
+on:
+  push:
+    paths:
+      - "*.md"
+      - "docs/**"
+      - "data/**"
+      - "scripts/render_docs.py"
+      - "tests/test_rendered_docs.py"
+      - ".github/workflows/validate-docs.yml"
+  pull_request:
+    paths:
+      - "*.md"
+      - "docs/**"
+      - "data/**"
+      - "scripts/render_docs.py"
+      - "tests/test_rendered_docs.py"
+      - ".github/workflows/validate-docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check catalog and rendered documentation
+        run: |
+          python scripts/validate_catalog.py
+          python -m unittest discover -s tests -p "test_rendered_docs.py"

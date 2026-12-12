@@ -1,10 +1,26 @@
-# Codex 使用说明
+# 目录维护说明
 
-## 本地更新流程
+查询免费 API 从 [README](../README.md) 开始；修改记录或文档先读 [贡献指南](../CONTRIBUTING.md)。以下命令都在 `free-llm-api-watch/` 仓库目录中执行，使用 Python 3.10+，当前脚本只依赖标准库。
 
-在 `free-llm-api-watch/` 目录中运行：
+## 离线检查文档
 
-```powershell
+README 和主要目录页由 `scripts/render_docs.py` 生成。修改生成器后，用现有数据重新生成，再检查输出与生成器一致：
+
+```text
+python scripts/validate_catalog.py
+python scripts/render_docs.py
+python -m unittest discover -s tests -p "test_rendered_docs.py"
+```
+
+文档整理不需要访问提供商接口，也不应刷新记录的核验日期。
+
+## 更新目录证据
+
+人工核验记录在 `data/manual_catalog.json`，提供商配置在 `data/providers.yaml`，中文字段翻译在 `data/translations_zh.json`。修改来源或字段时参照 [目录校验规则](../scripts/validate_catalog.py)，保留可复核的官方链接和实际核验日期。
+
+只有更新目录数据时才运行以下流程；`update_catalog.py` 会联网：
+
+```text
 python scripts/update_catalog.py
 python scripts/validate_catalog.py
 python scripts/score_models.py
@@ -12,53 +28,12 @@ python scripts/render_docs.py
 python -m unittest discover -s tests -v
 ```
 
-## 只处理项目目录
+免费额度、模型是否可用、接口协议和账号资格分别核验。`openai_compatible` 只表示协议兼容性，不证明免费；抓取到模型列表也不证明账号有免费额度。未核实的项目保留其状态，不写成可用推荐。
 
-如果本项目位于更大的管理目录或 monorepo 中，所有命令都应先进入 `free-llm-api-watch/` 后执行。不要在父级目录创建 catalog、抓取输出或 GitHub Actions。
+## 自动维护
 
-## GitHub Actions 模板
+独立仓库的 [更新工作流](../.github/workflows/update-catalog.yml) 每日 UTC 00:00 运行，也支持手动触发；来源检查失败时跳过自动提交。[文档工作流](../.github/workflows/validate-docs.yml) 使用现有数据做离线检查。
 
-如果 `free-llm-api-watch/` 作为独立 GitHub 仓库发布，仓库内的 `.github/workflows/update-catalog.yml` 会每天 UTC 00:00 自动运行，也支持手动触发。
+[子目录工作流模板](../templates/github-actions/update-catalog.yml) 供将此项目放入其他仓库时使用。它与本仓库的实际工作流分开维护；在管理目录中工作时，不修改父目录或相邻项目的工作流。
 
-如果本项目仍作为大仓库子目录使用，不要直接修改父仓库根目录 `.github/workflows/`。模板位于：
-
-```text
-templates/github-actions/update-catalog.yml
-```
-
-要在父仓库启用自动更新，需要由用户把模板复制到父仓库根目录：
-
-```text
-.github/workflows/update-catalog.yml
-```
-
-如果本项目作为大仓库子目录使用，模板中的 `PROJECT_DIR` 应保持为 `free-llm-api-watch`，workflow 会在根目录 checkout 后进入该目录运行脚本。
-
-## OpenAI-Compatible 配置模板
-
-```env
-OPENAI_API_KEY=your-provider-key
-OPENAI_BASE_URL=https://openrouter.ai/api/v1
-OPENAI_MODEL=provider/model:free
-```
-
-只有 `openai_compatible` 为 `yes` 或可接受 `partial` 的记录才适合直接使用 OpenAI-compatible 客户端。
-
-## Anthropic Messages API 配置模板
-
-```env
-ANTHROPIC_API_KEY=your-anthropic-key
-ANTHROPIC_BASE_URL=https://api.anthropic.com
-ANTHROPIC_MODEL=claude-model-id
-```
-
-Anthropic Claude API 是协议参考源。没有官方免费 API 额度时，它应保持：
-
-```json
-{
-  "free_type": "not_free_or_unverified",
-  "record_level": "provider",
-  "is_recommended": false,
-  "recommendation_reason": "protocol reference only; no verified free API quota"
-}
-```
+密钥只放在本地环境变量或 GitHub Secrets，变量名见 [.env.example](../.env.example)。提交短证据和必要字段，保留有用的本地原始资料，但不上传抓取全文、私人账号配置、缓存或 AI 会话。资料边界见 [隐私与风险](privacy-and-risk.md)。

@@ -9,6 +9,14 @@ __pycache__/
 htmlcov/
 
 .env
+.env.*
+!.env.example
+.tavily/
+.playwright-mcp/
+.local/
+.venv/
+.idea/
+.vscode/
 *.log
 *.tmp
 tmp/
