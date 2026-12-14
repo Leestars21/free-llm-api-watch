@@ -563,16 +563,16 @@
   },
   {
     "source_url": "https://openrouter.ai/api/v1/models",
-    "fetched_at": "2026-12-13",
+    "fetched_at": "2026-12-14",
     "http_status": 200,
     "page_title": "OpenRouter Models API",
     "relevant_excerpt": "Official API response summarized; raw response body is not stored.",
     "extracted_fields": {
-      "total_model_count": 466,
-      "free_model_count": 14,
+      "total_model_count": 469,
+      "free_model_count": 16,
       "selection_rule": "prompt and completion exactly zero; every returned pricing value parses to zero"
     },
-    "hash": "8ed3349f011e77ca8f186d6e471ee3e07e6f1e6a71099f3d1f00a8550ae815e5",
+    "hash": "839fa155193d4be78ed4251adff3fed851bc8516d173f9ef730e4e872d887880",
     "parser_status": "ok"
   }
 ]
